@@ -2,11 +2,28 @@ Here are detailed instructions on how control and deploy the genotype-phenotype-
 
 ## Oracle Cloud Access
 
-If you wish to have a Oracle Cloud account, please contact Weili Qiu <w.qiu@bristol.ac.uk>.
+* If you wish to have a Oracle Cloud account, please contact Weili Qiu <w.qiu@bristol.ac.uk>.
+* To get access to the VM instance running the genotype-phenotype-map, please contact Andrew Elmore <andrew.elmore@bristol.ac.uk>
 
-All cloud infrastructure will be in the 'UK South (London)' region, please make sure you are there.
+## Deploying Changes
+
+### Code changes
+
+The docker images should be built when merging code into the main branch.  Once these are built, and you are happy with the changes...
+
+1. `ssh -i ~/.ssh/oracle_gpm_vm.key opc@141.147.82.95`
+2. `docker compose pull`
+3. `docker compose up -d`
+
+
+### DB and data changes
+
+docker compose down, copy over the files, docker compose up?  Also make sure all finemapped files are there too?
+
 
 ## VM and Attached Volume Setup
+
+All cloud infrastructure will be in the 'UK South (London)' region, please make sure you are there.
 
 As of now, we will only be running this on one server.  If we need to scale in the future, we can add a load balancer for multiple boxes.
 
