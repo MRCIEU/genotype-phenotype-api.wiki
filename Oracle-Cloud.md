@@ -1,0 +1,32 @@
+Here are detailed instructions on how control and deploy the genotype-phenotype-api using oracle cloud.
+
+## Oracle Cloud Access
+
+If you wish to have a Oracle Cloud account, please contact Weili Qiu <w.qiu@bristol.ac.uk>.
+
+All cloud infrastructure will be in the 'UK South (London)' region, please make sure you are there.
+
+## VM and Attached Volume Setup
+
+As of now, we will only be running this on one server.  If we need to scale in the future, we can add a load balancer for multiple boxes.
+
+Creating a new VM instance is straightforward, just follow the instructions on 'Create a VM instance', ensure you are in the GPMap compartment, and attach a volume.  The volume needs to be pretty large due to all the data it will be accessing (maybe 3 TB).
+
+The volume will *not* be mounted by default.  Please follow these instructions.
+
+First, in the oracle cloud website, navigate to the server, and then to the 'Attached Block Volumes'.  Click on the 3 dots of the attached volume, and click 'iSCSI commands & information'.  Copy the commands to connect (iscsiadm commands).  Run those on the CLI of the oracle instance.
+
+Second, you will need to create a partition, ext3 filesystem, and mount the disk to /dev/sdb.  [Follow the steps from this documentation](https://docs.oracle.com/en-us/iaas/Content/Block/References/consistentdevicepaths.htm): 
+
+Third, you will need to install docker, docker-compose and git.
+
+* `sudo yum install git`
+* Docker and Docker Compose: follow [instructions here for installation on redhat](https://docs.docker.com/engine/install/rhel/): 
+
+
+## Exposing VM to the internet
+
+First, you need to add rules to your subnet ingress [detailed here](https://docs.oracle.com/en-us/iaas/developer-tutorials/tutorials/apache-on-ubuntu/01oci-ubuntu-apache-summary.htm#add-ingress-rules).
+
+TODO: once you figure out the rest put it here :/
+
