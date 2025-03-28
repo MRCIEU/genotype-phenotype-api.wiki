@@ -15,6 +15,7 @@ The docker images should be built when merging code into the main branch.  Once 
 2. `docker compose pull`
 3. `docker compose up -d`
 
+Changes to the genotype-phenotype-map pipeline and database will NOT be done from this repository, but from [this one](https://github.com/MRCIEU/genotype-phenotype-map)
 
 ### DB and data changes
 
