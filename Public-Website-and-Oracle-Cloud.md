@@ -46,5 +46,19 @@ Third, you will need to install docker, docker-compose and git.
 
 First, you need to add rules to your subnet ingress [detailed here](https://docs.oracle.com/en-us/iaas/developer-tutorials/tutorials/apache-on-ubuntu/01oci-ubuntu-apache-summary.htm#add-ingress-rules).
 
-TODO: once you figure out the rest put it here :/
+Then you need to open firewall ports on the VM:
+```
+sudo firewall-cmd --add-service=http --permanent
+sudo firewall-cmd --add-service=https --permanent
+sudo firewall-cmd --add-service=ssh --permanent
+sudo firewall-cmd --reload
+```
+
+Or if using iptables
+```
+sudo iptables -A INPUT -p tcp --dport 80 -j ACCEPT
+sudo iptables -A INPUT -p tcp --dport 443 -j ACCEPT
+sudo iptables -A INPUT -p tcp --dport 22 -j ACCEPT
+sudo iptables-save | sudo tee /etc/sysconfig/iptables
+```
 
