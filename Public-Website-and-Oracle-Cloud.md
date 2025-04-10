@@ -41,8 +41,18 @@ Third, you will need to install docker, docker-compose and git.
 * `sudo yum install git`
 * Docker and Docker Compose: follow [instructions here for installation on redhat](https://docs.docker.com/engine/install/rhel/): 
 
+## VM Setup
 
-## Exposing VM to the internet
+### Installing stuff on VM
+
+Install docker and docker compose:
+* sudo dnf -y install dnf-plugins-core
+* sudo dnf config-manager --add-repo https://download.docker.com/linux/rhel/docker-ce.repo
+* sudo dnf install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+* sudo systemctl enable --now docker
+* sudo docker run hello-world
+
+### Exposing VM to the internet
 
 First, you need to add rules to your subnet ingress [detailed here](https://docs.oracle.com/en-us/iaas/developer-tutorials/tutorials/apache-on-ubuntu/01oci-ubuntu-apache-summary.htm#add-ingress-rules).
 
