@@ -72,3 +72,17 @@ sudo iptables -A INPUT -p tcp --dport 22 -j ACCEPT
 sudo iptables-save | sudo tee /etc/sysconfig/iptables
 ```
 
+Rsync:
+
+rsync on Oracle Linux is an older version that doesn't allow subdirectory creation.  To update, you'll need to manually update it
+```
+sudo dnf groupinstall "Development Tools" -y
+sudo dnf install perl python3 popt-devel zlib-devel -y
+wget https://download.samba.org/pub/rsync/src/rsync-3.4.1.tar.gz
+tar -xvf rsync-3.4.1.tar.gz
+cd rsync-3.4.1
+./configure --disable-xxhash --disable-lz4
+make
+sudo make install
+./rsync --version
+```
