@@ -21,6 +21,11 @@ Changes to the genotype-phenotype-map pipeline and database will NOT be done fro
 
 docker compose down, copy over the files, docker compose up?  Also make sure all finemapped files are there too?
 
+### Renewing the SSL certificate
+
+If you deploy new code, the SSL cert will automatically be done.  However, if it isn't, there is a script `./refresh_ssl_certs.sh`
+
+This will run certbot, and restart the docker instances.  Importantly, the nginx frontend, which will pick up the new cert.
 
 ## VM and Attached Volume Setup
 
