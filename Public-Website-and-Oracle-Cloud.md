@@ -5,6 +5,8 @@ Here are detailed instructions on how control and deploy the genotype-phenotype-
 * If you wish to have a Oracle Cloud account, please contact Weili Qiu <w.qiu@bristol.ac.uk>.
 * To get access to the VM instance running the genotype-phenotype-map, please contact Andrew Elmore <andrew.elmore@bristol.ac.uk>
 
+When access Oracle Cloud, please ensure you are in the "UK South (London)" region and have selected the "GPMap" compartment.
+
 ## Deploying Changes
 
 ### Code changes
