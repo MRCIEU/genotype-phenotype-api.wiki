@@ -41,12 +41,11 @@ The volume will *not* be mounted by default.  Please follow these instructions.
 
 First, in the oracle cloud website, navigate to the server, and then to the 'Attached Block Volumes'.  Click on the 3 dots of the attached volume, and click 'iSCSI commands & information'.  Copy the commands to connect (iscsiadm commands).  Run those on the CLI of the oracle instance.
 
-Second, you will need to create a partition, ext3 filesystem, and mount the disk to /dev/sdb.  [Follow the steps from this documentation](https://docs.oracle.com/en-us/iaas/Content/Block/References/consistentdevicepaths.htm): 
-
-Third, you will need to install docker, docker-compose and git.
-
-* `sudo yum install git`
-* Docker and Docker Compose: follow [instructions here for installation on redhat](https://docs.docker.com/engine/install/rhel/): 
+Second, you will need to create a partition, ext4 filesystem, and mount the disk to /dev/sdb.  [Follow the steps from this documentation](https://docs.oracle.com/en-us/iaas/Content/Block/References/consistentdevicepaths.htm).  Except if you want more than 2TB, you will need to use ext4.  So, use these commands instead:
+* `sudo /sbin/mkfs.ext4 /dev/sdb1`
+* `sudo mount /dev/sdb1 /oradiskvdb1`
+* `sudo blkid /dev/sdb1 #to find the UUID`
+* `UUID=<UUID> /oradiskvdb1 ext4 defaults,_netdev,noatime 0 2` in the /etc/fstab file
 
 ## VM Setup
 
