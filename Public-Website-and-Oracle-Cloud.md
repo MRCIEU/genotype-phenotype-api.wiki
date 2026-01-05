@@ -81,6 +81,9 @@ Then you need to open firewall ports on the VM:
 sudo firewall-cmd --add-service=http --permanent
 sudo firewall-cmd --add-service=https --permanent
 sudo firewall-cmd --add-service=ssh --permanent
+sudo firewall-cmd --add-port=4789/udp --permanent
+sudo firewall-cmd --add-port=7946/tcp --permanent
+sudo firewall-cmd --add-port=7946/udp --permanent
 sudo firewall-cmd --reload
 ```
 
