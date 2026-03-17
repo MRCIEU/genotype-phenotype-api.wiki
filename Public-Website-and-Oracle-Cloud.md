@@ -7,28 +7,6 @@ Here are detailed instructions on how control and deploy the genotype-phenotype-
 
 When access Oracle Cloud, please ensure you are in the "UK South (London)" region and have selected the "GPMap" compartment.
 
-## Deploying Changes
-
-### Code changes
-
-The docker images should be built when merging code into the main branch.  Once these are built, and you are happy with the changes...
-
-1. `ssh -i ~/.ssh/oracle_gpm_vm.key opc@141.147.82.95`
-2. `docker compose pull`
-3. `docker compose up -d`
-
-Changes to the genotype-phenotype-map pipeline and database will NOT be done from this repository, but from [this one](https://github.com/MRCIEU/genotype-phenotype-map)
-
-### DB and data changes
-
-docker compose down, copy over the files, docker compose up?  Also make sure all finemapped files are there too?
-
-### Renewing the SSL certificate
-
-If you deploy new code, the SSL cert will automatically be done.  However, if it isn't, there is a script `./refresh_ssl_certs.sh`
-
-This will run certbot, and restart the docker instances.  Importantly, the nginx frontend, which will pick up the new cert.
-
 ## VM and Attached Volume Setup
 
 All cloud infrastructure will be in the 'UK South (London)' region, please make sure you are there.
